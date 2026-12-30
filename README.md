@@ -8,7 +8,7 @@ A vectorised Abaqus/Explicit user subroutine (VUMAT) of the Continuous Surface C
 > [!IMPORTANT]
 > **This is not an official Dassault Systèmes code. Your use of the code is at your sole risk. Do not contact 3DS support for this code.** See the [Disclaimer](#disclaimer).
 
-![80 km/h frontal impact on a reinforced concrete wall](example/gif/impact.gif)
+![Damage and Mises stress, CSCM and CDP](example/gif/damage_mises.gif)
 
 ## Contents
 
