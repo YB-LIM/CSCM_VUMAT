@@ -1,0 +1,80 @@
+fc    path  analytical  VUMAT   diff %%   (undamaged strength, axial stress minus confinement, MPa)
+20    UC    16.9606   16.9606  -0.000  limit state 16.961  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 2.3e-04
+20    BC    26.5560   26.5576  0.006  limit state 26.556  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.8e-09
+20    TC    46.8142   46.8142  0.000  limit state 46.814  kappa/kappa0 limit 1.47 VUMAT 1.47  residual 1.0e-08
+20    TE    63.9519   63.9532  0.002  limit state 116.972  kappa/kappa0 limit 5.37 VUMAT 2.71  residual 1.0e-08
+20    TS     8.1511    8.1510  -0.000  limit state 8.151  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+20    SH     1.3534    1.3534  -0.000  limit state 1.353  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 8.5e-09
+20    UT     1.4413    1.4413  0.000  limit state 1.441  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.8e-09
+20    BT     1.5347    1.5347  -0.000  limit state 1.535  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+20    TT     1.6320    1.6320  0.000  limit state 1.632  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.8e-13
+28    UC    28.0094   28.0094  -0.000  limit state 28.009  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.8e-09
+28    BC    30.2350   30.2357  0.002  limit state 30.235  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.9e-09
+28    TC    67.5533   67.5533  -0.000  limit state 67.553  kappa/kappa0 limit 2.26 VUMAT 2.26  residual 1.0e-08
+28    TE   192.5729  192.5729  -0.000  limit state 196.746  kappa/kappa0 limit 9.78 VUMAT 9.52  residual 9.9e-09
+28    TS    12.2496   12.2497  0.000  limit state 12.250  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+28    SH     2.1524    2.1502  -0.099  limit state 2.152  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.6e-12
+28    UT     2.2566    2.2566  -0.000  limit state 2.257  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.9e-09
+28    BT     2.3565    2.3565  0.000  limit state 2.356  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+28    TT     2.4467    2.4467  0.000  limit state 2.447  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 3.1e-13
+30    UC    30.3113   30.3113  -0.000  limit state 30.311  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+30    BC    30.9824   30.9830  0.002  limit state 30.982  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.9e-09
+30    TC    72.9810   72.9810  -0.000  limit state 72.981  kappa/kappa0 limit 2.46 VUMAT 2.46  residual 1.0e-08
+30    TE   217.3924  217.3924  0.000  limit state 227.812  kappa/kappa0 limit 11.46 VUMAT 10.83  residual 9.7e-09
+30    TS    13.2173   13.2173  -0.000  limit state 13.217  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+30    SH     2.3174    2.3164  -0.047  limit state 2.317  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 2.9e-12
+30    UT     2.4201    2.4201  -0.000  limit state 2.420  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.9e-09
+30    BT     2.5153    2.5153  -0.000  limit state 2.515  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+30    TT     2.5975    2.5975  0.000  limit state 2.597  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.2e-12
+38    UC    38.1782   38.1782  -0.000  limit state 38.178  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 2.3e-09
+38    BC    40.3966   40.3970  0.001  limit state 271.295  kappa/kappa0 limit 12.80 VUMAT 1.32  residual 1.0e-08
+38    TC    96.3244   96.3244  0.000  limit state 96.324  kappa/kappa0 limit 3.27 VUMAT 3.27  residual 1.0e-08
+38    TE   321.8891  321.8891  0.000  limit state 412.244  kappa/kappa0 limit 20.68 VUMAT 15.69  residual 9.7e-09
+38    TS    16.7961   16.7961  -0.000  limit state 16.796  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+38    SH     2.8393    2.8369  -0.082  limit state 2.839  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 8.0e-13
+38    UT     2.9175    2.9175  -0.000  limit state 2.917  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.5e-09
+38    BT     2.9773    2.9773  -0.000  limit state 2.977  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+38    TT     3.0141    3.0141  -0.000  limit state 3.014  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 4.5e-12
+48    UC    46.4871   46.4871  -0.000  limit state 46.487  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+48    BC    50.8299   50.8301  0.000  limit state 474.888  kappa/kappa0 limit 20.59 VUMAT 1.64  residual 1.0e-08
+48    TC   130.9631  130.9630  -0.000  limit state 130.963  kappa/kappa0 limit 4.20 VUMAT 4.20  residual 1.0e-08
+48    TE   408.4529  408.4529  0.000  limit state 468.234  kappa/kappa0 limit 20.59 VUMAT 17.78  residual 1.0e-08
+48    TS    20.5435   20.5435  -0.000  limit state 20.544  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+48    SH     3.1797    3.1775  -0.072  limit state 3.180  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 2.8e-12
+48    UT     3.2000    3.2000  0.000  limit state 3.200  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.2e-09
+48    BT     3.1956    3.1956  -0.000  limit state 3.196  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+48    TT     3.1664    3.1664  -0.000  limit state 3.166  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 4.1e-12
+58    UC    54.4240   54.4240  -0.000  limit state 54.424  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 9.6e-09
+58    BC    44.7291   44.7295  0.001  limit state 44.726  kappa/kappa0 limit 1.25 VUMAT 1.25  residual 1.0e-08
+58    TC   175.1025  175.1025  -0.000  limit state 175.107  kappa/kappa0 limit 4.96 VUMAT 4.96  residual 1.0e-08
+58    TE   167.5201  167.5201  -0.000  limit state 168.796  kappa/kappa0 limit 7.28 VUMAT 7.22  residual 1.4e-05
+58    TS    23.1637   23.1638  0.000  limit state 23.164  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+58    SH     3.1738    3.1712  -0.084  limit state 3.174  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 3.8e-13
+58    UT     3.1261    3.1261  -0.000  limit state 3.126  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 7.2e-09
+58    BT     3.0584    3.0584  0.000  limit state 3.058  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 1.0e-08
+58    TT     2.9744    2.9744  -0.000  limit state 2.974  kappa/kappa0 limit 1.00 VUMAT 1.00  residual 6.0e-13
+rate 1.0e-05 DIF tension 1.002 compression 1.067
+rate 3.2e-05 DIF tension 1.004 compression 1.084
+rate 1.0e-04 DIF tension 1.007 compression 1.104
+rate 3.2e-04 DIF tension 1.012 compression 1.128
+rate 1.0e-03 DIF tension 1.023 compression 1.156
+rate 3.2e-03 DIF tension 1.041 compression 1.188
+rate 1.0e-02 DIF tension 1.075 compression 1.225
+rate 3.2e-02 DIF tension 1.137 compression 1.266
+rate 1.0e-01 DIF tension 1.249 compression 1.312
+rate 3.2e-01 DIF tension 1.453 compression 1.361
+rate 1.0e+00 DIF tension 1.824 compression 1.414
+rate 3.2e+00 DIF tension 2.498 compression 1.472
+rate 1.0e+01 DIF tension 3.722 compression 1.535
+rate 3.2e+01 DIF tension 6.206 compression 1.606
+rate 1.0e+02 DIF tension 8.465 compression 1.687
+rate 3.2e+02 DIF tension 9.665 compression 1.783
+rate 1.0e+03 DIF tension 10.215 compression 1.899
+gt h=16: area after the peak 0.06829 N/mm, input 0.06841, ratio 0.9983, end stress 2.42e-03 MPa, max residual 6.5e-12, max d 0.9990
+gt h=32: area after the peak 0.06821 N/mm, input 0.06841, ratio 0.9971, end stress 2.42e-03 MPa, max residual 2.8e-12, max d 0.9990
+gt h=64: area after the peak 0.06834 N/mm, input 0.06841, ratio 0.9991, end stress 2.42e-03 MPa, max residual 1.3e-10, max d 0.9990
+gt h=128: area after the peak 0.06835 N/mm, input 0.06841, ratio 0.9991, end stress 2.42e-03 MPa, max residual 1.5e-10, max d 0.9990
+gc h=16: area after the peak 6.82202 N/mm, input 6.84063, ratio 0.9973, end stress 3.03e-02 MPa, max residual 7.3e-04, max d 0.9990
+gc h=32: area after the peak 6.82003 N/mm, input 6.84063, ratio 0.9970, end stress 3.03e-02 MPa, max residual 1.0e-08, max d 0.9990
+gc h=64: area after the peak 6.82201 N/mm, input 6.84063, ratio 0.9973, end stress 3.03e-02 MPa, max residual 1.2e-08, max d 0.9990
+gc h=128: area after the peak 6.82000 N/mm, input 6.84063, ratio 0.9970, end stress 3.03e-02 MPa, max residual 1.0e-08, max d 0.9990

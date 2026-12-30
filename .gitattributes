@@ -1,0 +1,7 @@
+*.sh text eol=lf
+*.for text eol=lf
+*.f90 text eol=lf
+*.py text eol=lf
+*.inp text eol=lf
+*.inc text eol=lf
+*.txt text eol=lf

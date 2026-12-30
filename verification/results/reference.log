@@ -1,0 +1,22 @@
+ut           points  1000  peak |s| ref   2.4170  vumat   2.4170 MPa | max diff 0.0000 MPa = 0.000 % of peak, mean 0.000 % | max d ref 0.9643 vumat 0.9643 | evp ref -2.668e-03 vumat -2.668e-03
+uc           points  1000  peak |s| ref  30.3009  vumat  30.3003 MPa | max diff 0.0005 MPa = 0.002 % of peak, mean 0.000 % | max d ref 0.9890 vumat 0.9890 | evp ref -1.027e-01 vumat -1.027e-01
+tc10         points  1020  peak |s| ref  62.6690  vumat  62.6704 MPa | max diff 0.0250 MPa = 0.040 % of peak, mean 0.007 % | max d ref 0.4407 vumat 0.4408 | evp ref 1.339e-03 vumat 1.339e-03
+tc20         points  1020  peak |s| ref  98.9919  vumat  98.9901 MPa | max diff 0.1726 MPa = 0.174 % of peak, mean 0.011 % | max d ref 0.3823 vumat 0.3823 | evp ref 3.178e-03 vumat 3.178e-03
+ustr         points  1000  peak |s| ref 462.8141  vumat 462.7908 MPa | max diff 0.0233 MPa = 0.005 % of peak, mean 0.003 % | max d ref 0.0000 vumat 0.0000 | evp ref 1.908e-02 vumat 1.908e-02
+iso          points  1000  peak |s| ref 418.0169  vumat 418.0438 MPa | max diff 0.0268 MPa = 0.006 % of peak, mean 0.002 % | max d ref 0.0000 vumat 0.0000 | evp ref 2.669e-02 vumat 2.670e-02
+shear        points  1000  peak |s| ref  21.8513  vumat  21.8439 MPa | max diff 0.0144 MPa = 0.066 % of peak, mean 0.027 % | max d ref 0.2213 vumat 0.2213 | evp ref -1.635e-03 vumat -1.635e-03
+mix          points  1000  peak |s| ref  36.0309  vumat  36.0177 MPa | max diff 0.0202 MPa = 0.056 % of peak, mean 0.024 % | max d ref 0.3799 vumat 0.3799 | evp ref -4.532e-04 vumat -4.525e-04
+tens3        points  1000  peak |s| ref   2.5975  vumat   2.5975 MPa | max diff 0.0001 MPa = 0.005 % of peak, mean 0.003 % | max d ref 0.5399 vumat 0.5400 | evp ref -2.793e-03 vumat -2.793e-03
+tmix         points  1000  peak |s| ref   2.3188  vumat   2.3170 MPa | max diff 0.0825 MPa = 3.558 % of peak, mean 0.242 % | max d ref 0.6632 vumat 0.6632 | evp ref -1.593e-03 vumat -1.593e-03
+tmix2        points  1000  peak |s| ref   2.5387  vumat   2.5376 MPa | max diff 0.0406 MPa = 1.599 % of peak, mean 0.234 % | max d ref 0.4093 vumat 0.4093 | evp ref -1.293e-03 vumat -1.293e-03
+cyc          points  2000  peak |s| ref  30.3080  vumat  30.3080 MPa | max diff 0.0001 MPa = 0.000 % of peak, mean 0.000 % | max d ref 0.4290 vumat 0.4290 | evp ref -2.967e-02 vumat -2.967e-02
+ut16         points  1000  peak |s| ref   2.4185  vumat   2.4185 MPa | max diff 0.0000 MPa = 0.000 % of peak, mean 0.000 % | max d ref 0.8067 vumat 0.8067 | evp ref -2.668e-03 vumat -2.668e-03
+ut64         points  1000  peak |s| ref   2.4138  vumat   2.4138 MPa | max diff 0.0000 MPa = 0.000 % of peak, mean 0.000 % | max d ref 0.9979 vumat 0.9979 | evp ref -2.668e-03 vumat -2.668e-03
+rt_0.1     rate      0.1 /s  max |s11| undamaged: ref 3.0228 vumat 3.0228 | max diff 0.211 % of peak | peak damaged stress vumat 2.8378
+rc_0.1     rate      0.1 /s  max |s11| undamaged: ref 39.7583 vumat 39.7539 | max diff 0.054 % of peak | peak damaged stress vumat 38.9799
+rt_1       rate        1 /s  max |s11| undamaged: ref 4.4111 vumat 4.4109 | max diff 0.149 % of peak | peak damaged stress vumat 3.7098
+rc_1       rate        1 /s  max |s11| undamaged: ref 42.8679 vumat 42.8655 | max diff 0.062 % of peak | peak damaged stress vumat 41.7769
+rt_10      rate       10 /s  max |s11| undamaged: ref 8.0984 vumat 8.0937 | max diff 0.082 % of peak | peak damaged stress vumat 6.0792
+rc_10      rate       10 /s  max |s11| undamaged: ref 46.5400 vumat 46.5391 | max diff 0.070 % of peak | peak damaged stress vumat 45.0658
+rt_100     rate      100 /s  max |s11| undamaged: ref 12.3570 vumat 12.3527 | max diff 0.043 % of peak | peak damaged stress vumat 12.3527
+rc_100     rate      100 /s  max |s11| undamaged: ref 51.1358 vumat 51.1357 | max diff 0.078 % of peak | peak damaged stress vumat 49.1555

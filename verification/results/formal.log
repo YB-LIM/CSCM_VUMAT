@@ -1,0 +1,61 @@
+== invar
+points 320000 yielded 161076; normalised f = f/(1+Ff)^2 : max over all states 8.38e-06 ; yielded |f| median 3.0e-16 99.9% 4.3e-07 max 8.4e-06
+J1 range -7.8 .. 457.0, regions: tension 33482, shear 52245, cap 75349; |f|>1e-3: 0, |f|>1e-5: 0
+J2 component vs principal max rel 5.0e-15 ; J3/J2^1.5 max diff 3.7e-15
+== rot
+static paths 4000: one subincrement 1580: median 2.5e-15 99% 1.8e-08 max 1.6e-01 | others median 3.6e-15 99% 1.0e-08 max 9.7e-07 ; damage diff max 2.4e-01 2.1e-06
+r paths 4000: one subincrement 1580: median 2.1e-15 99% 9.9e-09 max 3.0e-07 | others median 3.1e-15 99% 4.6e-09 max 3.6e-07 ; damage diff max 6.7e-08 1.1e-06
+axis permutation max rel 0.1597162948320764
+== normal
+yielding points 9268 (apex 0, corner 633 excluded): angle median 0.0e+00 deg 99% 3.4e-05 max 1.2e+00 ; plastic work negative: 0
+  angle 0.2 J1 12.623 prev 12.731 sJ2 6.152 prev 6.184 sh -0.9809 k 21.27 ne 6.9e-06
+  angle 0.7 J1 68.440 prev 67.674 sJ2 17.931 prev 17.933 sh -0.9957 k 21.59 ne 9.0e-06
+  angle 0.5 J1 157.751 prev 157.239 sJ2 27.593 prev 27.755 sh -0.9977 k 49.70 ne 1.7e-06
+  angle 0.3 J1 96.557 prev 95.953 sJ2 21.675 prev 21.751 sh -0.9952 k 30.20 ne 2.2e-06
+  angle 0.2 J1 84.729 prev 84.085 sJ2 14.490 prev 14.614 sh -0.9926 k 22.41 ne 3.3e-06
+  angle 0.8 J1 122.808 prev 122.166 sJ2 25.768 prev 25.830 sh -0.9995 k 39.40 ne 3.9e-06
+  angle 0.2 J1 6.500 prev 6.589 sJ2 4.079 prev 4.112 sh -0.9966 k 21.27 ne 5.2e-06
+  angle 0.4 J1 41.556 prev 40.990 sJ2 15.046 prev 14.906 sh -0.9839 k 21.27 ne 4.9e-07
+  angle 0.5 J1 22.722 prev 22.830 sJ2 9.565 prev 9.615 sh -0.9881 k 21.27 ne 3.0e-06
+  angle 1.0 J1 55.002 prev 54.011 sJ2 17.424 prev 17.306 sh -0.9972 k 21.27 ne 4.7e-07
+  angle 1.2 J1 67.890 prev 67.464 sJ2 17.973 prev 17.986 sh -0.9992 k 21.60 ne 1.7e-06
+  angle 0.1 J1 74.478 prev 74.358 sJ2 19.100 prev 19.083 sh -0.9885 k 23.75 ne 4.5e-06
+  angle 0.4 J1 160.217 prev 160.191 sJ2 29.965 prev 29.784 sh -0.9969 k 51.77 ne 4.2e-06
+  angle 0.5 J1 32.273 prev 31.822 sJ2 12.571 prev 12.454 sh -0.9871 k 21.27 ne 2.7e-07
+  angle > 0.1 deg: 26, > 1 deg: 2
+cap law: 3885 points, plastic volume strain against W(1-exp(..)) max rel diff 4.5e-04 median 1.4e-04
+== isoC
+C steps 1 yield strain norm 6.849e-04: error max 0.160 % mean 0.045 %
+C steps 5 yield strain norm 6.849e-04: error max 0.500 % mean 0.134 %
+== isoS
+S steps 1 yield strain norm 4.829e-04: error max 0.164 % mean 0.076 %
+S steps 5 yield strain norm 4.829e-04: error max 0.517 % mean 0.228 %
+== isoE
+E steps 1 yield strain norm 4.283e-04: error max 0.169 % mean 0.086 %
+E steps 5 yield strain norm 4.283e-04: error max 0.559 % mean 0.258 %
+== conv
+plasticity increment 1.00e-03  rms error 0.1318 %
+plasticity increment 5.00e-04  rms error 0.1331 %
+plasticity increment 2.50e-04  rms error 0.1345 %
+plasticity increment 1.25e-04  rms error 0.1348 %
+plasticity increment 6.25e-05  rms error 0.1351 %
+plasticity increment 3.13e-05  rms error 0.1353 %
+plasticity increment 1.56e-05  rms error 0.0705 %
+plasticity increment 7.81e-06  rms error 0.0358 %
+plasticity increment 3.91e-06  rms error 0.0177 %
+plasticity increment 1.95e-06  rms error 0.0086 %
+with damage increment 1.00e-03  rms error 0.1428 %
+with damage increment 5.00e-04  rms error 0.1509 %
+with damage increment 2.50e-04  rms error 0.1791 %
+with damage increment 1.25e-04  rms error 0.1841 %
+with damage increment 6.25e-05  rms error 0.1879 %
+with damage increment 3.13e-05  rms error 0.1879 %
+with damage increment 1.56e-05  rms error 0.0999 %
+with damage increment 7.81e-06  rms error 0.0484 %
+with damage increment 3.91e-06  rms error 0.0233 %
+with damage increment 1.95e-06  rms error 0.0111 %
+== diss
+recov 0 increments 1800000: plastic work rate min -2.33e-16 N/mm2 (max 1.06e-02); damage decreases: brittle 0 ductile 0; max d 0.9990; min dissipation increment / peak energy: no pressure sign change -7.4e-16, at sign change -1.1e-01 (n=2231 below -1e-6: 1352 of which sign change 1352); final accumulated dissipation min/peak -3.35e-15
+recov 1 increments 1800000: plastic work rate min -2.33e-16 N/mm2 (max 1.06e-02); damage decreases: brittle 0 ductile 0; max d 0.9990; min dissipation increment / peak energy: no pressure sign change -7.4e-16, at sign change -1.2e-16 (n=2231 below -1e-6: 0 of which sign change 0); final accumulated dissipation min/peak -3.35e-15
+== elastic
+elastic points 5000 max rel J1 = 3K ev 5.7e-16 ; sqrt(J2) = 2G sqrt(J2e) 1.8e-15

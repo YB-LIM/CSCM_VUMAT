@@ -1,0 +1,30 @@
+# build and run output
+*.o
+*.mod
+vaba_param.inc
+drv
+sq
+pt
+verification/material_point/*.csv
+verification/material_point/r_*.log
+verification/material_point/formal/
+verification/abaqus_elements/*.csv
+verification/abaqus_elements/*.log
+# Abaqus files (e1.inp is part of the Abaqus installation, do not redistribute)
+e1.inp
+example/E1W_*/
+*.odb
+*.sta
+*.msg
+*.dat
+*.com
+*.prt
+*.sim
+*.abq
+*.mdl
+*.stt
+*.res
+*.pac
+*.sel
+*.lck
+__pycache__/

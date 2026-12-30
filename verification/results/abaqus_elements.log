@@ -1,0 +1,5 @@
+ab_UT        points  1000  peak |s| ref   2.4194  vumat   2.4194 MPa | max diff 0.0004 MPa = 0.016 % of peak, mean 0.009 % | max d ref 0.9641 vumat 0.9642 | evp ref -2.664e-03 vumat -2.664e-03
+ab_UC        points  1000  peak |s| ref  30.9121  vumat  30.9112 MPa | max diff 0.3308 MPa = 1.070 % of peak, mean 0.299 % | max d ref 0.9834 vumat 0.9849 | evp ref -9.035e-02 vumat -9.035e-02
+ab_USTR      points  1000  peak |s| ref 265.6581  vumat 265.6480 MPa | max diff 0.0101 MPa = 0.004 % of peak, mean 0.002 % | max d ref 0.0000 vumat 0.0000 | evp ref 8.462e-03 vumat 8.462e-03
+ab_SHEAR     points  1000  peak |s| ref  21.9145  vumat  21.8762 MPa | max diff 0.0735 MPa = 0.335 % of peak, mean 0.149 % | max d ref 0.2213 vumat 0.2213 | evp ref -1.635e-03 vumat -1.635e-03
+ab_CYC       points  1000  peak |s| ref  30.8227  vumat  30.8227 MPa | max diff 0.1679 MPa = 0.545 % of peak, mean 0.118 % | max d ref 0.4289 vumat 0.4290 | evp ref -2.921e-02 vumat -2.921e-02
