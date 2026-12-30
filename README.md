@@ -396,7 +396,7 @@ Abaqus and SIMULIA are trademarks of Dassault Systèmes. The names are used only
 
 ## License
 
-[MIT License](LICENSE). Copyright (c) 2026 Youngbin LIM.
+[MIT License](LICENSE)
 
 ## References
 
