@@ -5,6 +5,7 @@ C
 C  This is not an official Dassault Systemes code. It is provided as is,
 C  without warranty of any kind. Your use of the code is at your sole
 C  risk. Do not contact 3DS support for this code.
+C  MIT License, see the file LICENSE.
 C=======================================================================
 C  VUMAT  CSCM with element deletion and strain records
 C  Routine cscm0 below is cscm_vumat.for without any change except its
@@ -103,8 +104,8 @@ C deletion flag
       end
 C=======================================================================
 C  cscm0  CSCM : continuous surface cap model for concrete
-C  Equations : FHWA-HRT-05-062, Users Manual for LS-DYNA Concrete
-C              Material Model 159 (figure numbers in brackets below)
+C  Equations : Murray (2007), report FHWA-HRT-05-062, Federal Highway
+C              Administration (figure numbers in brackets below)
 C  Solid elements (ndir=3, nshr=3) and converted SPH particles.
 C  Units ton-mm-s-MPa. Work arrays are COMPRESSION POSITIVE.
 C

@@ -1,9 +1,9 @@
 # CSCM VUMAT: Continuous Surface Cap Model for concrete in Abaqus/Explicit
 
-A vectorised Abaqus/Explicit user subroutine (VUMAT) of the Continuous Surface Cap Model (CSCM), the concrete model known from LS-DYNA as `*MAT_CSCM` (MAT_159) and widely used for vehicle impact on concrete structures. It is written from the published equations in the FHWA manual [1].
+A vectorised Abaqus/Explicit user subroutine (VUMAT) of the Continuous Surface Cap Model (CSCM), a concrete model widely used for vehicle impact on concrete structures. It is written from the equations published by the Federal Highway Administration (FHWA) [1].
 
 **Developer:** Youngbin LIM, developed with Claude<br>
-**Contact:** lyb0684@naver.com
+**Questions:** [open an issue](https://github.com/YB-LIM/CSCM_VUMAT/issues) in this repository
 
 > [!IMPORTANT]
 > **This is not an official Dassault Systèmes code. Your use of the code is at your sole risk. Do not contact 3DS support for this code.** See the [Disclaimer](#disclaimer).
@@ -20,7 +20,8 @@ A vectorised Abaqus/Explicit user subroutine (VUMAT) of the Continuous Surface C
 6. [Example: Frontal impact, comparison with Concrete Damaged Plasticity](#example-frontal-impact-comparison-with-concrete-damaged-plasticity)
 7. [Assumptions and limits](#assumptions-and-limits)
 8. [Disclaimer](#disclaimer)
-9. [References](#references)
+9. [License](#license)
+10. [References](#references)
 
 ## Repository
 
@@ -81,59 +82,55 @@ Compression is positive in all equations. Abaqus stresses are tension positive a
 
 ### Structure of the model
 
-The undamaged stress $\sigma^{vp}$ carries plasticity and rate effects. A scalar damage $d$ then reduces all components:
+The undamaged stress $`\sigma^{vp}`$ carries plasticity and rate effects. A scalar damage $`d`$ then reduces all components:
 
-```math
-\Delta\varepsilon_{ij}=\Delta\varepsilon^{e}_{ij}+\Delta\varepsilon^{p}_{ij},\qquad
-\sigma^{vp}_{ij}=K\,\varepsilon^{e}_{kk}\,\delta_{ij}+2G\,e^{e}_{ij},\qquad
-\sigma_{ij}=(1-d)\,\sigma^{vp}_{ij}
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (1) | $`\displaystyle \Delta\varepsilon_{ij}=\Delta\varepsilon^{e}_{ij}+\Delta\varepsilon^{p}_{ij}`$ | Elastic and plastic strain |
+| (2) | $`\displaystyle \sigma^{vp}_{ij}=K\,\varepsilon^{e}_{kk}\,\delta_{ij}+2G\,e^{e}_{ij}`$ | Undamaged stress |
+| (3) | $`\displaystyle \sigma_{ij}=(1-d)\,\sigma^{vp}_{ij}`$ | Stress passed to the element |
 
-The yield function uses three stress invariants, with $P$ the pressure and $S_{ij}$ the deviatoric stress:
+The yield function uses three stress invariants, with $`P`$ the pressure and $`S_{ij}`$ the deviatoric stress:
 
-```math
-J_1=\sigma_{kk}=3P,\qquad J_2'=\tfrac{1}{2}S_{ij}S_{ij},\qquad J_3'=\tfrac{1}{3}S_{ij}S_{jk}S_{ki}
-```
-
-```math
-f=J_2'-\Re^2\,F_f^2\,F_c=0
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (4) | $`\displaystyle J_1=\sigma_{kk}=3P`$ | First invariant |
+| (5) | $`\displaystyle J_2'=\tfrac{1}{2}\,S_{ij}S_{ij}`$ | Second deviatoric invariant |
+| (6) | $`\displaystyle J_3'=\tfrac{1}{3}\,S_{ij}S_{jk}S_{ki}`$ | Third deviatoric invariant |
+| (7) | $`\displaystyle f=J_2'-\Re^2\,F_f^2\,F_c=0`$ | Yield function |
 
 ### Shear failure surface and cap
 
-```math
-F_f(J_1)=\alpha-\lambda\,e^{-\beta J_1}+\theta J_1
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (8) | $`\displaystyle F_f(J_1)=\alpha-\lambda\,e^{-\beta J_1}+\theta J_1`$ | Shear failure surface |
+| (9) | $`\displaystyle F_c(J_1,\kappa)=1-\left(\frac{J_1-\kappa}{X(\kappa)-\kappa}\right)^{2}`$ | Cap, for $`J_1>\kappa`$ ; otherwise $`F_c=1`$ |
+| (10) | $`\displaystyle X(\kappa)=\kappa+R\,F_f(\kappa)`$ | Cap tip |
 
-```math
-F_c(J_1,\kappa)=1-\left(\frac{J_1-\kappa}{X(\kappa)-\kappa}\right)^{2}\ (J_1>\kappa),\qquad F_c=1\ (J_1\le\kappa),\qquad X(\kappa)=\kappa+R\,F_f(\kappa)
-```
-
-$F_f$ grows with pressure. $F_c$ closes the surface at high pressure between $\kappa$ and the cap tip $X(\kappa)$. The tension apex is the point where $F_f=0$. Compaction moves the cap to higher pressure, while the shear surface stays fixed.
+$`F_f`$ grows with pressure. $`F_c`$ closes the surface at high pressure between $`\kappa`$ and the cap tip $`X(\kappa)`$. The tension apex is the point where $`F_f=0`$. Compaction moves the cap to higher pressure, while the shear surface stays fixed.
 
 <img src="verification/figures/meridian.png" width="480" alt="Yield surface in the meridian plane">
 
 ### Shape in the deviatoric plane
 
-The Rubin function $\Re$ [2] is the ratio of the strength at the current stress angle to the triaxial compression strength:
+The Rubin function $`\Re`$ [2] is the ratio of the strength at the current stress angle to the triaxial compression strength:
 
-```math
-\Re=\frac{-b_1+\sqrt{b_1^2-4b_2b_0}}{2b_2},\qquad \sin3\hat\beta=\frac{3\sqrt3\,J_3'}{2\,(J_2')^{3/2}}
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (11) | $`\displaystyle \Re=\frac{-b_1+\sqrt{b_1^2-4b_2b_0}}{2b_2}`$ | Rubin function |
+| (12) | $`\displaystyle \sin3\hat\beta=\frac{3\sqrt3\,J_3'}{2\,(J_2')^{3/2}}`$ | Stress angle |
+| (13) | $`\displaystyle b_2=(\cos\hat\beta-a\sin\hat\beta)^2+b\sin^2\hat\beta`$ | Coefficient |
+| (14) | $`\displaystyle b_1=a\,(\cos\hat\beta-a\sin\hat\beta)`$ | Coefficient |
+| (15) | $`\displaystyle b_0=-\tfrac14\,(3+b-a^2)`$ | Coefficient |
+| (16) | $`\displaystyle b=(2Q_1+a)^2-3`$ | Coefficient |
+| (17) | $`\displaystyle Q_2a^2+\left[\sqrt3\,Q_2+2Q_1(Q_2-1)\right]a+2Q_1^2(Q_2-1)=0`$ | Equation for $`a\ge0`$ |
 
-```math
-b_2=(\cos\hat\beta-a\sin\hat\beta)^2+b\sin^2\hat\beta,\qquad b_1=a(\cos\hat\beta-a\sin\hat\beta),\qquad b_0=-\tfrac14(3+b-a^2),\qquad b=(2Q_1+a)^2-3
-```
+The strength ratios in torsion ( $`Q_1`$ ) and triaxial extension ( $`Q_2`$ ) depend on the pressure:
 
-```math
-Q_2a^2+\left[\sqrt3\,Q_2+2Q_1(Q_2-1)\right]a+2Q_1^2(Q_2-1)=0,\qquad a\ge0
-```
-
-The strength ratios in torsion ( $Q_1$ ) and triaxial extension ( $Q_2$ ) depend on the pressure:
-
-```math
-Q_i=\alpha_i-\lambda_i\,e^{-\beta_iJ_1}+\theta_iJ_1\le1\ \ (J_1>0),\qquad Q_1=\tfrac{1}{\sqrt3},\quad Q_2=\tfrac12\ \ (J_1\le0)
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (18) | $`\displaystyle Q_i=\alpha_i-\lambda_i\,e^{-\beta_iJ_1}+\theta_iJ_1\le1`$ | Compressive pressure, $`J_1>0`$ , $`i=1,2`$ |
+| (19) | $`\displaystyle Q_1=\frac{1}{\sqrt3},\quad Q_2=\frac12`$ | Tensile pressure, $`J_1\le0`$ |
 
 The section is a triangle in tension, a rounded triangle at low pressure and nearly circular at high pressure.
 
@@ -141,75 +138,72 @@ The section is a triangle in tension, a rounded triangle at low pressure and nea
 
 ### Plastic flow and cap hardening
 
-The flow is associated. The cap tip follows the plastic volume strain $\varepsilon^p_v$ , where $W$ is the largest possible compaction:
+The flow is associated. The cap tip follows the plastic volume strain $`\varepsilon^p_v`$ , where $`W`$ is the largest possible compaction:
 
-```math
-\Delta\varepsilon^{p}_{ij}=\Delta\lambda\,\frac{\partial f}{\partial\sigma_{ij}},\qquad \Delta\lambda\ge0,\quad f\le0,\quad \Delta\lambda\,f=0
-```
-
-```math
-\varepsilon^{p}_v=W\left[1-e^{-D_1(X-X_0)-D_2(X-X_0)^2}\right],\qquad \Delta\kappa=\frac{\max(\Delta\varepsilon^{p}_v,\,0)}{\partial\varepsilon^{p}_v/\partial\kappa}
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (20) | $`\displaystyle \Delta\varepsilon^{p}_{ij}=\Delta\lambda\,\frac{\partial f}{\partial\sigma_{ij}}`$ | Associated flow |
+| (21) | $`\displaystyle \Delta\lambda\ge0,\quad f\le0,\quad \Delta\lambda\,f=0`$ | Loading and unloading conditions |
+| (22) | $`\displaystyle \varepsilon^{p}_v=W\left[1-e^{-D_1(X-X_0)-D_2(X-X_0)^2}\right]`$ | Cap hardening law |
+| (23) | $`\displaystyle \Delta\kappa=\frac{\max(\Delta\varepsilon^{p}_v,\,0)}{\partial\varepsilon^{p}_v/\partial\kappa}`$ | Cap movement |
 
 ### Damage
 
-Brittle damage grows under tensile pressure and is driven by the maximum principal strain. Ductile damage grows under compressive pressure and is driven by an energy-type measure of stress and total strain [1, 3]. Here $\sigma^p$ is the stress returned to the yield surface.
+Brittle damage grows under tensile pressure and is driven by the maximum principal strain. Ductile damage grows under compressive pressure and is driven by an energy-type measure of stress and total strain [1, 3]. Here $`\sigma^p`$ is the stress returned to the yield surface.
 
-```math
-\tau_b=\sqrt{E}\ \varepsilon_{max},\qquad d_b=\frac{0.999}{D}\left[\frac{1+D}{1+D\,e^{-C(\tau_b-r_{0b})}}-1\right]
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (24) | $`\displaystyle \tau_b=\sqrt{E}\ \varepsilon_{max}`$ | Brittle energy measure |
+| (25) | $`\displaystyle d_b=\frac{0.999}{D}\left[\frac{1+D}{1+D\,e^{-C(\tau_b-r_{0b})}}-1\right]`$ | Brittle damage |
+| (26) | $`\displaystyle \tau_d=\sqrt{\sigma^{p}_{ij}\,\varepsilon_{ij}}`$ | Ductile energy measure |
+| (27) | $`\displaystyle d_d=\frac{d_{max}}{B}\left[\frac{1+B}{1+B\,e^{-A(\tau_d-r_{0d})}}-1\right]`$ | Ductile damage |
+| (28) | $`\displaystyle d_{max}=0.999\,\min\left[1,\ \left(\frac{\sqrt{3J_2'}}{J_1}\right)^{1.5}\right]`$ | Largest ductile damage |
 
-```math
-\tau_d=\sqrt{\sigma^{p}_{ij}\,\varepsilon_{ij}},\qquad d_d=\frac{d_{max}}{B}\left[\frac{1+B}{1+B\,e^{-A(\tau_d-r_{0d})}}-1\right]
-```
+Under confinement $`d_{max}`$ is smaller than 0.999, which gives confined concrete its residual strength. The thresholds $`r_0`$ are stored when plastic compaction ends on the shear surface, so there is no damage while the cap compacts.
 
-```math
-d_{max}=0.999\,\min\left[1,\ \left(\frac{\sqrt{3J_2'}}{J_1}\right)^{1.5}\right]
-```
+The constant $`recov`$ describes crack closure. With the default $`recov=0`$ the brittle damage is removed when the pressure becomes compressive:
 
-Under confinement $d_{max}$ is smaller than 0.999, which gives confined concrete its residual strength. The thresholds $r_0$ are stored when plastic compaction ends on the shear surface, so there is no damage while the cap compacts.
-
-The constant $recov$ describes crack closure. With the default $recov=0$ the brittle damage is removed when the pressure becomes compressive:
-
-```math
-d=\max(d_d,\ d_b)\ \ (P<0),\qquad d=\max(d_d,\ recov\cdot d_b)\ \ (P\ge0)
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (29) | $`\displaystyle d=\max(d_d,\ d_b)`$ | Tensile pressure, $`P<0`$ |
+| (30) | $`\displaystyle d=\max(d_d,\ recov\cdot d_b)`$ | Compressive pressure, $`P\ge0`$ |
 
 ### Fracture energy and element size
 
-The softening parameters $C$ and $A$ are calculated in every element from its size $L$ , so that the dissipated energy per unit area equals $G_f$ :
+The softening parameters $`C`$ and $`A`$ are calculated in every element from its size $`L`$ , so that the dissipated energy per unit area equals $`G_f`$ :
 
-```math
-C=\frac{r_{0b}\,L}{G_f}\,\frac{(1+D)\ln(1+D)}{D},\qquad A=\tfrac12\left(m+\sqrt{m^2+4n}\right)
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (31) | $`\displaystyle C=\frac{r_{0b}\,L}{G_f}\,\frac{(1+D)\ln(1+D)}{D}`$ | Brittle softening parameter |
+| (32) | $`\displaystyle A=\tfrac12\left(m+\sqrt{m^2+4n}\right)`$ | Ductile softening parameter |
+| (33) | $`\displaystyle m=\frac{2L\,r_{0d}}{G_f}\,\frac{(1+B)\ln(1+B)}{B}`$ | Coefficient |
+| (34) | $`\displaystyle n=\frac{2L}{G_f}\,\frac{1+B}{B}\int_0^B\frac{\ln(1+x)}{x}\,dx`$ | Coefficient |
 
-```math
-m=\frac{2L\,r_{0d}}{G_f}\,\frac{(1+B)\ln(1+B)}{B},\qquad n=\frac{2L}{G_f}\,\frac{1+B}{B}\int_0^B\frac{\ln(1+x)}{x}\,dx
-```
+$`G_f`$ is interpolated between tension $`G_{ft}`$ , shear $`G_{fs}`$ and compression $`G_{fc}`$ , with $`p`$ = `pwrt` in tension and `pwrc` in compression:
 
-$G_f$ is interpolated between tension $G_{ft}$ , shear $G_{fs}$ and compression $G_{fc}$ , with $p$ = `pwrt` in tension and `pwrc` in compression:
-
-```math
-G_f=G_{fs}+\left(\frac{|J_1|}{\sqrt{3J_2'}}\right)^{p}\left(G_{ft,fc}-G_{fs}\right)
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (35) | $`\displaystyle G_f=G_{fs}+\left(\frac{\lvert J_1\rvert}{\sqrt{3J_2'}}\right)^{p}\left(G_{ft,fc}-G_{fs}\right)`$ | Fracture energy of the stress state |
 
 ### Strain-rate effects
 
 The stress lies between the elastic trial stress and the plastic stress [1, 4]:
 
-```math
-\sigma^{vp}=(1-\gamma)\,\sigma^{trial}+\gamma\,\sigma^{p},\qquad \gamma=\frac{\Delta t}{\eta+\Delta t},\qquad \dot\varepsilon=\sqrt{\tfrac23\,\dot e_{ij}\dot e_{ij}}
-```
-
-```math
-\eta_t=\frac{\eta_{0t}}{\dot\varepsilon^{\,N_t}},\qquad \eta_c=\frac{\eta_{0c}}{\dot\varepsilon^{\,N_c}},\qquad E\,\dot\varepsilon\,\eta\le\text{overstress limit}
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (36) | $`\displaystyle \sigma^{vp}=(1-\gamma)\,\sigma^{trial}+\gamma\,\sigma^{p}`$ | Viscoplastic stress |
+| (37) | $`\displaystyle \gamma=\frac{\Delta t}{\eta+\Delta t}`$ | Viscoplastic fraction |
+| (38) | $`\displaystyle \dot\varepsilon=\sqrt{\tfrac23\,\dot e_{ij}\,\dot e_{ij}}`$ | Effective strain rate |
+| (39) | $`\displaystyle \eta_t=\eta_{0t}\,/\,\dot\varepsilon^{\,N_t}`$ | Fluidity in tension |
+| (40) | $`\displaystyle \eta_c=\eta_{0c}\,/\,\dot\varepsilon^{\,N_c}`$ | Fluidity in compression |
+| (41) | $`\displaystyle E\,\dot\varepsilon\,\eta\le\text{overstress limit}`$ | Limit at high strain rate (`overt`, `overc`) |
 
 The start of damage and the fracture energy grow with the same overstress:
 
-```math
-r_0=r_s\left(1+\frac{E\,\dot\varepsilon\,\eta}{r_s\sqrt E}\right),\qquad G_f^{vp}=G_f\left(\frac{r_0}{r_s}\right)^{repow}
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (42) | $`\displaystyle r_0=r_s\left(1+\frac{E\,\dot\varepsilon\,\eta}{r_s\sqrt E}\right)`$ | Start of damage; $`r_s`$ is the static threshold |
+| (43) | $`\displaystyle G_f^{vp}=G_f\left(\frac{r_0}{r_s}\right)^{repow}`$ | Fracture energy |
 
 <img src="verification/figures/dif.png" width="480" alt="Ratio of dynamic to static undamaged strength against strain rate">
 
@@ -221,22 +215,22 @@ r_0=r_s\left(1+\frac{E\,\dot\varepsilon\,\eta}{r_s\sqrt E}\right),\qquad G_f^{vp
 
 ### Return mapping
 
-The returned stress is the closest point of the yield surface in the elastic energy norm:
+The returned stress is the closest point of the yield surface (7):
 
-```math
-\frac{(J_1^{tr}-J_1)^2}{18K}+\frac{(S^{tr}_{ij}-S_{ij})(S^{tr}_{ij}-S_{ij})}{4G}\ \rightarrow\ \min
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (44) | $`\displaystyle \frac{(J_1^{tr}-J_1)^2}{18K}+\frac{(S^{tr}_{ij}-S_{ij})(S^{tr}_{ij}-S_{ij})}{4G}\ \rightarrow\ \min`$ | Closest point in the elastic energy norm |
 
-The material is isotropic, so the trial and the returned stress have the same principal axes and three invariants are sufficient. A point of the surface is given by two angles: $\varphi$ along the meridian and $\psi$ , the Lode angle (0 on the compression meridian, 60° on the tension meridian).
+The material is isotropic, so the trial and the returned stress have the same principal axes and three invariants are sufficient. A point of the surface is given by two angles: $`\varphi`$ along the meridian and $`\psi`$ , the Lode angle (0 on the compression meridian, 60° on the tension meridian).
 
-```math
-J_1=\kappa+(X-\kappa)\sin\varphi,\quad \sqrt{J_2'}=\Re F_f\cos\varphi\quad(\varphi>0);\qquad
-J_1=\kappa+(X-\kappa)\,\varphi,\quad \sqrt{J_2'}=\Re F_f\quad(\varphi\le0)
-```
+| No. | Equation | Meaning |
+|:---|:---|:---|
+| (45) | $`\displaystyle J_1=\kappa+(X-\kappa)\sin\varphi,\quad \sqrt{J_2'}=\Re F_f\cos\varphi`$ | Cap, $`\varphi>0`$ |
+| (46) | $`\displaystyle J_1=\kappa+(X-\kappa)\,\varphi,\quad \sqrt{J_2'}=\Re F_f`$ | Shear surface, $`\varphi\le0`$ |
 
-- Newton iteration for $\varphi$ , $\psi$ and $\kappa$ with the second derivatives of the surface.
-- Every iterate lies on the yield surface, so $f=0$ holds after any number of iterations. Three iterations are used.
-- The compression corner is the bound $\psi=0$ and the cap tip is $\varphi=90°$ . No separate surfaces are needed. The tension apex is treated on its own.
+- Newton iteration for $`\varphi`$ , $`\psi`$ and $`\kappa`$ with the second derivatives of the surface.
+- Every iterate lies on the yield surface, so $`f=0`$ holds after any number of iterations. Three iterations are used.
+- The compression corner is the bound $`\psi=0`$ and the cap tip is $`\varphi=90°`$ . No separate surfaces are needed. The tension apex is treated on its own.
 
 ![Return to the yield surface](verification/figures/return.png)
 
@@ -250,7 +244,7 @@ J_1=\kappa+(X-\kappa)\,\varphi,\quad \sqrt{J_2'}=\Re F_f\quad(\varphi\le0)
 ### Subincrements and start of damage
 
 - The number of subincrements depends only on the strain increment of the point itself: steps of 2 × 10⁻⁵ before damage starts (up to 256) and 6 × 10⁻⁵ afterwards (up to 64). The result of a point does not depend on the other points of the block.
-- The threshold $r_0$ is stored once and controls the whole softening curve. First yielding and the start of damage are therefore located **inside** the increment, and the threshold does not depend on the increment size.
+- The threshold $`r_0`$ is stored once and controls the whole softening curve. First yielding and the start of damage are therefore located **inside** the increment, and the threshold does not depend on the increment size.
 
 <img src="verification/figures/event.png" width="480" alt="Location of the start of damage inside a subincrement">
 
@@ -264,7 +258,7 @@ J_1=\kappa+(X-\kappa)\,\varphi,\quad \sqrt{J_2'}=\Re F_f\quad(\varphi\le0)
 | 11–14 | `alpha2`, `theta2`, `lambda2`, `beta2` | Triaxial extension ratio |
 | 15–19 | `R`, `X0`, `W`, `D1`, `D2` | Cap shape and hardening |
 | 20–24 | `B`, `Gfc`, `D`, `Gft`, `Gfs` | Softening shape and fracture energies |
-| 25–27 | `pwrc`, `pwrt`, `pmod` | Exponents of the fracture energy interpolation; exponent of $d_{max}$ in the ductile softening parameter |
+| 25–27 | `pwrc`, `pwrt`, `pmod` | Exponents of the fracture energy interpolation; exponent of $`d_{max}`$ in the ductile softening parameter |
 | 28–33 | `eta0c`, `Nc`, `eta0t`, `Nt`, `overc`, `overt` | Rate effects and overstress limits |
 | 34–36 | `Srate`, `repow`, `irate` | Shear fluidity ratio, fracture energy exponent, rate effects 0 / 1 |
 | 37 | `recov` | Crack closure: 0 full recovery of stiffness, 1 none |
@@ -294,13 +288,13 @@ The VUMAT is called directly with prescribed strain or stress paths and compared
 
 | Test | Compared with | Result |
 |---|---|---|
-| Stress invariants | $f=0$ at 161,076 yielded states | Normalised residual at most 8.4 × 10⁻⁶ |
-| Flow direction | $\partial f/\partial\sigma$ , 9,268 increments | 99 % within 3.4 × 10⁻⁵ degrees |
+| Stress invariants | $`f=0`$ (7) at 161,076 yielded states | Normalised residual at most 8.4 × 10⁻⁶ |
+| Flow direction | $`\partial f/\partial\sigma`$ , 9,268 increments | 99 % within 3.4 × 10⁻⁵ degrees |
 | Objectivity | Same path in rotated axes, 8,000 paths | All but one within 10⁻⁶ of the peak stress |
-| Strength | Solution of $f=0$ , 9 paths, 6 strengths | Within 0.1 % |
+| Strength | Solution of $`f=0`$ (7), 9 paths, 6 strengths | Within 0.1 % |
 | Large increments | Fine integration, 3 meridians | At most 0.6 % for increments up to 6 yield strains |
 | Energy | Plastic work ≥ 0, damage never decreases | Satisfied in 1.8 million increments |
-| Fracture energy | Input $G_f$ , elements of 16–128 mm | Within 0.4 % |
+| Fracture energy | Input $`G_f`$ , elements of 16–128 mm | Within 0.4 % |
 | Stress–strain curves | Reference integration | Within 0.2 %; combined tension and shear 3.6 % locally, 0.2 % on average |
 | Rate effects | Reference integration, 0.1–100 /s | Within 0.3 % |
 | Strain rate and time increment | Fine integration, 1–10,000 /s, 1–10 µs | Within 1.6 % for eight loading types |
@@ -380,11 +374,11 @@ The input files are built with [`example/make_model.py`](example/make_model.py);
 
 ## Assumptions and limits
 
-- **No comparison yet with LS-DYNA MAT_159 or with concrete tests.** The verification shows that the VUMAT solves the published equations, not that the default constants fit a given concrete.
+- **No comparison yet with concrete tests.** The verification shows that the VUMAT solves the published equations, not that the default constants fit a given concrete.
 - Kinematic pre-peak hardening is not included. It has no effect with the default constants (NH = 1, CH = 0).
 - The cap does not move back during dilation. In the published model it can.
 - Damage starts when the plastic volume rate falls below 1 % of the plastic shear rate. The limit of 0.1 on the damage increment in [1] is not used, so that the result does not depend on the increment.
-- With `recov = 0` the stored energy rises when a crack closes, because the stiffness returns at $P=0$ . This is part of the model.
+- With `recov = 0` the stored energy rises when a crack closes, because the stiffness returns at $`P=0`$ . This is part of the model.
 - Very large strain increments with changes of direction are less accurate: up to 5 % error at 1000 /s with 10 µs and up to 8 % at 10,000 /s with 3 µs on random paths.
 - In a small block test the total energy fell by 21–23 % while elements were converted to particles. Check the energy balance when you use conversion.
 - The default constants give a low tensile strength for strong concrete (24 % below the table of the manual at 58 MPa) and a biaxial strength of 1.02 times the uniaxial strength at 30 MPa.
@@ -395,14 +389,18 @@ The input files are built with [`example/make_model.py`](example/make_model.py);
 
 - **This is not an official Dassault Systèmes code.** It is not developed, reviewed, endorsed or supported by Dassault Systèmes or SIMULIA.
 - **Your use of the code is at your sole risk.** The code is provided "as is", without warranty of any kind, express or implied, including fitness for a particular purpose. The developer is not liable for any damage or loss that results from its use.
-- **Do not contact 3DS support for this code.** Send questions to the developer at lyb0684@naver.com or open an issue in this repository.
+- **Do not contact 3DS support for this code.** For questions, [open an issue](https://github.com/YB-LIM/CSCM_VUMAT/issues) in this repository.
 - You are responsible for checking the code and the material constants for your own application before you use any result for design or safety decisions.
 
-Abaqus and SIMULIA are trademarks of Dassault Systèmes. LS-DYNA is a trademark of its owner. The names are used only to identify the software.
+Abaqus and SIMULIA are trademarks of Dassault Systèmes. The names are used only to identify the software.
+
+## License
+
+[MIT License](LICENSE). Copyright (c) 2026 Youngbin LIM.
 
 ## References
 
-1. Murray, Y.D. (2007). *Users Manual for LS-DYNA Concrete Material Model 159*. FHWA-HRT-05-062, Federal Highway Administration.
+1. Murray, Y.D. (2007). Report FHWA-HRT-05-062, Federal Highway Administration.
 2. Rubin, M.B. (1991). Simple, Convenient Isotropic Failure Surface. *Journal of Engineering Mechanics*, 117(2), 348–369.
 3. Simo, J.C. and Ju, J.W. (1987). Strain- and Stress-Based Continuum Damage Models. *International Journal of Solids and Structures*, 23(7).
 4. Simo, J.C., Kennedy, J.G. and Govindjee, S. (1988). Non-Smooth Multisurface Plasticity and Viscoplasticity. *International Journal for Numerical Methods in Engineering*, 26, 2161–2185.
